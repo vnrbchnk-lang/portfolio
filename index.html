@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Иван Рябченко — портфолио</title>
+  <meta name="description" content="Опыт Ивана Рябченко в ИТ-лаборатории «Проектим», результаты хакатонов и контакты.">
+  <link rel="icon" href="data:,">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const key = "portfolio-theme";
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+      } catch { /* The system theme also works without storage. */ }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggle = document.querySelector("#theme");
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const systemTheme = () => system.matches ? "dark" : "light";
+        function updateSwitch() {
+          const dark = (root.dataset.theme || systemTheme()) === "dark";
+          toggle.setAttribute("aria-checked", String(dark));
+        }
+        updateSwitch();
+        toggle.hidden = false;
+        system.addEventListener("change", updateSwitch);
+        toggle.addEventListener("click", () => {
+          const theme = toggle.getAttribute("aria-checked") === "true" ? "light" : "dark";
+          if (theme === systemTheme()) delete root.dataset.theme;
+          else root.dataset.theme = theme;
+          updateSwitch();
+          try {
+            if (root.dataset.theme) localStorage.setItem(key, theme);
+            else localStorage.removeItem(key);
+          } catch { /* The selection still applies to the current page. */ }
+        });
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./shot.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header id="about">
+      <div class="profile-heading">
+        <div>
+          <div class="identity">
+            <h1>Иван Рябченко</h1>
+            <button class="shot" type="button" hidden aria-label="Бросить баскетбольный мяч" title="Бросить мяч">
+              <span class="ball" aria-hidden="true"></span><span class="basket" aria-hidden="true"></span>
+            </button>
+            <span class="sr" role="status"></span>
+          </div>
+          <p class="timezone">Часовой пояс UTC+6 (МСК+3)</p>
+        </div>
+        <button id="theme" class="theme-toggle" type="button" role="switch" aria-checked="false" hidden>
+          Тёмная тема <span class="switch-track" aria-hidden="true"></span>
+        </button>
+      </div>
+      <nav id="contacts" class="contacts" aria-label="Контакты и профили">
+        <a href="https://t.me/IvanRyabchenkoo">Telegram</a>
+        <a href="https://github.com/vnrbchnk-lang">GitHub</a>
+        <a href="https://gitverse.ru/IvanRyabchenko">GitVerse</a>
+        <a href="mailto:vnrbchnk@gmail.com">vnrbchnk@gmail.com</a>
+      </nav>
+    </header>
+
+    <nav class="contents" aria-label="Разделы портфолио">
+      <a href="#experience">Опыт</a>
+      <a href="#hackathons">Хакатоны и чемпионаты</a>
+    </nav>
+
+    <div id="diplomas">
+      <section id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Опыт</h2>
+        <article class="entry featured">
+          <div>
+            <h3>Студенческая ИТ-лаборатория «Проектим»</h3>
+            <p class="meta">ДемоФест · <time datetime="2026-09-17">17 сентября 2026</time></p>
+            <p>В лаборатории я был ИИ-фулстэк-разработчиком.</p>
+            <p class="award">
+              <img src="./assets/illustrations/demofest-trophy.webp" alt="" width="320" height="293">
+              <strong>Победители</strong>
+            </p>
+          </div>
+          <div class="documents">
+            <figure>
+              <img src="./assets/diplomas/proektim-winner-preview.webp" width="800" height="547" alt="Именной диплом победителя ИТ-лаборатории «Проектим»">
+              <figcaption><a href="./assets/diplomas/proektim-winner.jpeg" aria-label="Увеличить диплом победителя ИТ-лаборатории">Диплом победителя</a></figcaption>
+            </figure>
+            <figure>
+              <img src="./assets/diplomas/proektim-graduate-preview.webp" width="800" height="540" alt="Именной сертификат выпускника ИТ-лаборатории «Проектим»">
+              <figcaption><a href="./assets/diplomas/proektim-graduate.jpeg" aria-label="Увеличить сертификат выпускника ИТ-лаборатории">Сертификат выпускника</a></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article id="internship" class="entry event">
+          <div>
+            <h3>Стажировка в ООО «КРАСАВЧИК»</h3>
+            <p class="meta"><time datetime="2026-07-01">1 июля</time> — <time datetime="2026-08-31">31 августа 2026</time> · 176 часов</p>
+            <p>Учился разрабатывать ПО в команде по программе «От проектирования до релиза».</p>
+          </div>
+          <figure>
+            <a href="./assets/diplomas/internship.jpeg" aria-label="Открыть справку о стажировке в полном размере">
+              <img src="./assets/diplomas/internship-preview.webp" width="800" height="1126" alt="Справка ООО «КРАСАВЧИК» о прохождении стажировки Иваном Рябченко">
+              <span>Открыть справку</span>
+            </a>
+          </figure>
+        </article>
+      </section>
+
+      <section id="hackathons" aria-labelledby="hackathons-heading">
+        <h2 id="hackathons-heading">Хакатоны и чемпионаты</h2>
+        <article class="entry event">
+          <div>
+            <h3>Data Match</h3>
+            <p class="meta">Октябрь 2026 · ХК «Авангард»</p>
+            <p>В команде QUBIT прогнозировал спрос на билеты на домашние матчи «Авангарда». Мы вышли в финал технического трека.</p>
+          </div>
+          <figure>
+            <img src="./assets/diplomas/data-match-preview.webp" width="800" height="560" alt="Диплом финалиста технического трека Data Match">
+            <figcaption><a href="./assets/diplomas/data-match.jpeg" aria-label="Увеличить диплом финалиста Data Match">Диплом финалиста</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="entry event">
+          <div>
+            <h3>Большие данные и искусственный интеллект</h3>
+            <p class="meta">2026 · ИТ-Марафон чемпионатов</p>
+            <p>Стал призёром чемпионата с решением кейса «Управление подписками».</p>
+          </div>
+          <figure>
+            <img src="./assets/diplomas/big-data-preview.webp" width="621" height="900" alt="Диплом призёра чемпионата по большим данным и ИИ">
+            <figcaption><a href="./assets/diplomas/big-data.jpeg" aria-label="Увеличить диплом призёра ИТ-Марафона">Диплом призёра</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="entry event">
+          <div>
+            <h3>Хакатон по проектированию пользовательского опыта</h3>
+            <p class="meta">27 мая 2026 · ОмГТУ</p>
+            <p>В составе команды выиграл номинацию «Лучший прототип интерфейса стартапа».</p>
+          </div>
+          <figure>
+            <img src="./assets/diplomas/ux-preview.webp" width="627" height="900" alt="Диплом за лучший прототип интерфейса стартапа">
+            <figcaption><a href="./assets/diplomas/ux.jpeg" aria-label="Увеличить диплом победителя UX-хакатона">Диплом победителя</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="entry event">
+          <div>
+            <h3>Цифровой хакатон ИТ-Кластера Сибири</h3>
+            <p class="meta">2026 · Ассоциация «ИТ-Кластер Сибири»</p>
+            <p>Получил диплом победителя в номинации «Интересное бизнес-решение».</p>
+          </div>
+          <figure>
+            <img src="./assets/diplomas/it-cluster-preview.webp" width="613" height="900" alt="Диплом победителя в номинации «Интересное бизнес-решение»">
+            <figcaption><a href="./assets/diplomas/it-cluster.jpeg" aria-label="Увеличить диплом победителя Цифрового хакатона">Диплом победителя</a></figcaption>
+          </figure>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
