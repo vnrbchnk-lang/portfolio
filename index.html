@@ -43,7 +43,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
   <script src="./shot.js?v=5" defer></script>
 </head>
 <body>
@@ -52,10 +52,10 @@
       <div class="identity" data-shot-area>
         <h1 aria-labelledby="first-name last-name">
           <span id="first-name">Иван</span>
-          <span class="surname"><span id="last-name">Рябченко</span><button class="shot" type="button" hidden aria-label="Бросить баскетбольный мяч" title="Бросить мяч">
+          <span class="surname"><span id="last-name">Рябченко</span><span class="shot-slot"><button class="shot" type="button" hidden aria-label="Бросить баскетбольный мяч" title="Бросить мяч">
             <span class="ball" aria-hidden="true"></span>
             <span class="basket" aria-hidden="true"></span>
-          </button></span>
+          </button></span></span>
         </h1>
         <span class="sr" role="status"></span>
       </div>
@@ -85,13 +85,14 @@
     </nav>
 
     <div id="diplomas">
-      <section id="experience" aria-labelledby="experience-heading">
+      <section id="experience" aria-labelledby="experience-label">
         <div class="section-heading" data-shot-area>
-          <h2 id="experience-heading">Опыт</h2>
-          <button class="shot shot--section" type="button" hidden aria-label="Бросить мяч у раздела «Опыт»" title="Бросить мяч">
-            <span class="ball" aria-hidden="true"></span>
-            <span class="basket" aria-hidden="true"></span>
-          </button>
+          <h2 id="experience-heading" aria-labelledby="experience-label">
+            <span class="shot-end"><span id="experience-label">Опыт</span><span class="shot-slot"><button class="shot shot--section" type="button" hidden aria-label="Бросить мяч у раздела «Опыт»" title="Бросить мяч">
+              <span class="ball" aria-hidden="true"></span>
+              <span class="basket" aria-hidden="true"></span>
+            </button></span></span>
+          </h2>
           <span class="sr" role="status"></span>
         </div>
         <article class="entry featured">
@@ -130,13 +131,15 @@
         </article>
       </section>
 
-      <section id="hackathons" aria-labelledby="hackathons-heading">
+      <section id="hackathons" aria-labelledby="hackathons-label hackathons-last-word">
         <div class="section-heading" data-shot-area>
-          <h2 id="hackathons-heading">Хакатоны и чемпионаты</h2>
-          <button class="shot shot--section" type="button" hidden aria-label="Бросить мяч у раздела «Хакатоны и чемпионаты»" title="Бросить мяч">
-            <span class="ball" aria-hidden="true"></span>
-            <span class="basket" aria-hidden="true"></span>
-          </button>
+          <h2 id="hackathons-heading" aria-labelledby="hackathons-label hackathons-last-word">
+            <span id="hackathons-label">Хакатоны и</span>
+            <span class="shot-end"><span id="hackathons-last-word">чемпионаты</span><span class="shot-slot"><button class="shot shot--section" type="button" hidden aria-label="Бросить мяч у раздела «Хакатоны и чемпионаты»" title="Бросить мяч">
+              <span class="ball" aria-hidden="true"></span>
+              <span class="basket" aria-hidden="true"></span>
+            </button></span></span>
+          </h2>
           <span class="sr" role="status"></span>
         </div>
         <article class="entry event">
