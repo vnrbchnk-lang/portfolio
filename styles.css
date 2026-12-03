@@ -105,7 +105,7 @@ h1 {
 }
 
 #first-name, .surname { display: block; }
-.surname { white-space: nowrap; }
+.surname, .shot-end { white-space: nowrap; }
 
 .timezone {
   margin-block-start: .2rem;
@@ -231,13 +231,10 @@ section {
 }
 
 .section-heading {
-  display: flex;
-  align-items: last baseline;
   margin-block-end: 1.2rem;
 }
 
 h2 {
-  min-width: 0;
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   line-height: 1.2;
   letter-spacing: -.026em;
@@ -376,11 +373,23 @@ figcaption {
   text-decoration: underline;
 }
 
+.shot-slot {
+  --shot-drop: .55rem;
+  /* The empty inline box sets the baseline independently of the button's hit area. */
+  position: relative;
+  display: inline-block;
+  width: var(--target);
+  height: 0;
+  vertical-align: baseline;
+}
+
 .shot {
   --ball-size: 1.2rem;
   --ball-left: .4rem;
   appearance: none;
-  position: relative;
+  position: absolute;
+  bottom: calc(-1 * var(--shot-drop));
+  left: 0;
   width: var(--target);
   height: var(--target);
   padding: 0;
@@ -389,14 +398,12 @@ figcaption {
   background: transparent;
   cursor: pointer;
   touch-action: manipulation;
-  vertical-align: baseline;
 }
 
 .shot--section {
   --ball-size: .9rem;
   --ball-leather: transparent;
   --ball-seam: var(--rim);
-  flex: none;
 }
 
 .shot:not([data-playing]):is(:hover, :focus-visible) .ball {
@@ -406,7 +413,7 @@ figcaption {
 .ball {
   position: absolute;
   left: var(--ball-left);
-  bottom: 0;
+  bottom: var(--shot-drop);
   width: var(--ball-size);
   height: var(--ball-size);
   overflow: hidden;
@@ -436,7 +443,7 @@ figcaption {
   position: absolute;
   /* Match the ball's centre at the rim frame in shot.js. */
   left: calc(var(--ball-left) + var(--ball-size) / 2 + var(--shot-distance, 0px) - 11.5px);
-  bottom: calc(var(--ball-size) / 2 + var(--shot-rise, 0px) - 3px);
+  bottom: calc(var(--shot-drop) + var(--ball-size) / 2 + var(--shot-rise, 0px) - 3px);
   width: 23px;
   height: 6px;
   border: 1.5px solid var(--rim);
