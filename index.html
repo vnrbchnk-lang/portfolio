@@ -20,18 +20,21 @@
         const toggle = document.querySelector("#theme");
         const system = matchMedia("(prefers-color-scheme: dark)");
         const systemTheme = () => system.matches ? "dark" : "light";
-        function updateSwitch() {
-          const dark = (root.dataset.theme || systemTheme()) === "dark";
-          toggle.setAttribute("aria-checked", String(dark));
+        function updateButton() {
+          const current = root.dataset.theme || systemTheme();
+          const label = current === "light" ? "Включить тёмную тему" : "Включить светлую тему";
+          toggle.dataset.currentTheme = current;
+          toggle.setAttribute("aria-label", label);
+          toggle.title = label;
         }
-        updateSwitch();
+        updateButton();
         toggle.hidden = false;
-        system.addEventListener("change", updateSwitch);
+        system.addEventListener("change", updateButton);
         toggle.addEventListener("click", () => {
-          const theme = toggle.getAttribute("aria-checked") === "true" ? "light" : "dark";
+          const theme = toggle.dataset.currentTheme === "light" ? "dark" : "light";
           if (theme === systemTheme()) delete root.dataset.theme;
           else root.dataset.theme = theme;
-          updateSwitch();
+          updateButton();
           try {
             if (root.dataset.theme) localStorage.setItem(key, theme);
             else localStorage.removeItem(key);
@@ -40,33 +43,40 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./shot.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=6">
+  <script src="./shot.js?v=5" defer></script>
 </head>
 <body>
   <main class="page">
-    <header id="about">
-      <div class="profile-heading">
-        <div>
-          <div class="identity">
-            <h1>Иван Рябченко</h1>
-            <button class="shot" type="button" hidden aria-label="Бросить баскетбольный мяч" title="Бросить мяч">
-              <span class="ball" aria-hidden="true"></span><span class="basket" aria-hidden="true"></span>
-            </button>
-            <span class="sr" role="status"></span>
-          </div>
-          <p class="timezone">Часовой пояс UTC+6 (МСК+3)</p>
-        </div>
-        <button id="theme" class="theme-toggle" type="button" role="switch" aria-checked="false" hidden>
-          Тёмная тема <span class="switch-track" aria-hidden="true"></span>
-        </button>
+    <header id="about" class="profile">
+      <div class="identity" data-shot-area>
+        <h1 aria-labelledby="first-name last-name">
+          <span id="first-name">Иван</span>
+          <span class="surname"><span id="last-name">Рябченко</span><button class="shot" type="button" hidden aria-label="Бросить баскетбольный мяч" title="Бросить мяч">
+            <span class="ball" aria-hidden="true"></span>
+            <span class="basket" aria-hidden="true"></span>
+          </button></span>
+        </h1>
+        <span class="sr" role="status"></span>
       </div>
-      <nav id="contacts" class="contacts" aria-label="Контакты и профили">
-        <a href="https://t.me/IvanRyabchenkoo">Telegram</a>
-        <a href="https://github.com/vnrbchnk-lang">GitHub</a>
-        <a href="https://gitverse.ru/IvanRyabchenko">GitVerse</a>
-        <a href="mailto:vnrbchnk@gmail.com">vnrbchnk@gmail.com</a>
-      </nav>
+      <div class="profile-media">
+        <div class="photo-frame profile-portrait">
+          <img src="./assets/photos/ivan-portrait-400.webp"
+            srcset="./assets/photos/ivan-portrait-400.webp 400w, ./assets/photos/ivan-portrait-800.webp 800w"
+            sizes="(max-width: 44rem) clamp(4.5rem, 24vw, 7.5rem), clamp(8rem, 21vw, 13rem)"
+            width="400" height="500" alt="Портрет Ивана Рябченко" fetchpriority="high">
+        </div>
+        <button id="theme" class="theme-toggle" type="button" aria-label="Переключить тему" hidden></button>
+      </div>
+      <div class="profile-details">
+        <nav id="contacts" class="contacts" aria-label="Контакты и профили">
+          <a href="https://t.me/IvanRyabchenkoo">Telegram</a>
+          <a href="https://github.com/vnrbchnk-lang">GitHub</a>
+          <a href="https://gitverse.ru/IvanRyabchenko">GitVerse</a>
+          <a href="mailto:vnrbchnk@gmail.com">vnrbchnk@gmail.com</a>
+        </nav>
+        <p class="timezone">Часовой пояс UTC+6 (МСК+3)</p>
+      </div>
     </header>
 
     <nav class="contents" aria-label="Разделы портфолио">
@@ -76,7 +86,14 @@
 
     <div id="diplomas">
       <section id="experience" aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Опыт</h2>
+        <div class="section-heading" data-shot-area>
+          <h2 id="experience-heading">Опыт</h2>
+          <button class="shot shot--section" type="button" hidden aria-label="Бросить мяч у раздела «Опыт»" title="Бросить мяч">
+            <span class="ball" aria-hidden="true"></span>
+            <span class="basket" aria-hidden="true"></span>
+          </button>
+          <span class="sr" role="status"></span>
+        </div>
         <article class="entry featured">
           <div>
             <h3>Студенческая ИТ-лаборатория «Проектим»</h3>
@@ -114,7 +131,14 @@
       </section>
 
       <section id="hackathons" aria-labelledby="hackathons-heading">
-        <h2 id="hackathons-heading">Хакатоны и чемпионаты</h2>
+        <div class="section-heading" data-shot-area>
+          <h2 id="hackathons-heading">Хакатоны и чемпионаты</h2>
+          <button class="shot shot--section" type="button" hidden aria-label="Бросить мяч у раздела «Хакатоны и чемпионаты»" title="Бросить мяч">
+            <span class="ball" aria-hidden="true"></span>
+            <span class="basket" aria-hidden="true"></span>
+          </button>
+          <span class="sr" role="status"></span>
+        </div>
         <article class="entry event">
           <div>
             <h3>Data Match</h3>
