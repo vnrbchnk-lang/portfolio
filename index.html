@@ -43,46 +43,57 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=7">
-  <script src="./shot.js?v=5" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=10">
+  <script src="./shot.js?v=7" defer></script>
 </head>
 <body>
+  <div class="atmosphere" aria-hidden="true"></div>
   <main class="page">
-    <header id="about" class="profile">
+    <div class="masthead contents">
+      <p class="timezone">UTC+6 (МСК+3)</p>
+      <nav class="sections" aria-label="Разделы портфолио">
+        <a href="#experience">Опыт</a>
+        <a href="#hackathons">Хакатоны и чемпионаты</a>
+      </nav>
+      <button id="theme" class="theme-toggle" type="button" aria-label="Переключить тему" hidden></button>
+    </div>
+    <header id="about" class="profile" data-enter>
       <div class="identity" data-shot-area>
         <h1 aria-labelledby="first-name last-name">
-          <span id="first-name">Иван</span>
-          <span class="surname"><span id="last-name">Рябченко</span><span class="shot-slot"><button class="shot" type="button" hidden aria-label="Бросить баскетбольный мяч" title="Бросить мяч">
+          <span class="given"><span id="first-name">Иван</span><span class="shot-slot"><button class="shot" type="button" hidden aria-label="Бросить баскетбольный мяч" title="Бросить мяч">
             <span class="ball" aria-hidden="true"></span>
             <span class="basket" aria-hidden="true"></span>
           </button></span></span>
+          <span class="surname" id="last-name">Рябченко</span>
         </h1>
         <span class="sr" role="status"></span>
       </div>
       <div class="profile-media">
-        <div class="photo-frame profile-portrait">
-          <img src="./assets/photos/ivan-portrait-400.webp"
-            srcset="./assets/photos/ivan-portrait-400.webp 400w, ./assets/photos/ivan-portrait-800.webp 800w"
-            sizes="(max-width: 44rem) clamp(4.5rem, 24vw, 7.5rem), clamp(8rem, 21vw, 13rem)"
-            width="400" height="500" alt="Портрет Ивана Рябченко" fetchpriority="high">
+        <div class="profile-portrait">
+          <img src="./assets/photos/ivan-portrait-800.webp" width="800" height="1000" alt="Иван Рябченко" fetchpriority="high">
         </div>
-        <button id="theme" class="theme-toggle" type="button" aria-label="Переключить тему" hidden></button>
       </div>
       <div class="profile-details">
+        <p class="intro">AI-native разработчик</p>
         <nav id="contacts" class="contacts" aria-label="Контакты и профили">
-          <a href="https://t.me/IvanRyabchenkoo">Telegram</a>
+          <a class="telegram" href="https://t.me/IvanRyabchenkoo">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.3 10.6 20.7 3c1-.4 1.7.1 1.5 1.5l-3.1 15c-.2 1.1-.9 1.4-1.8.8l-5.8-4.2 6.7-8.3c.4-.5.1-.7-.4-.4l-10 6.3-5.4-1.6c-1.2-.3-1.2-1-.1-1.5Z"/>
+            </svg>
+            Telegram
+          </a>
           <a href="https://github.com/vnrbchnk-lang">GitHub</a>
           <a href="https://gitverse.ru/IvanRyabchenko">GitVerse</a>
-          <a href="mailto:vnrbchnk@gmail.com">vnrbchnk@gmail.com</a>
+          <a class="email" href="mailto:vnrbchnk@gmail.com">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            vnrbchnk@gmail.com
+          </a>
         </nav>
-        <p class="timezone">Часовой пояс UTC+6 (МСК+3)</p>
       </div>
     </header>
-
-    <nav class="contents" aria-label="Разделы портфолио">
-      <a href="#experience">Опыт</a>
-      <a href="#hackathons">Хакатоны и чемпионаты</a>
-    </nav>
 
     <div id="diplomas">
       <section id="experience" aria-labelledby="experience-label">
@@ -101,18 +112,21 @@
             <p class="meta">ДемоФест · <time datetime="2026-09-17">17 сентября 2026</time></p>
             <p>Работал ИИ-фулстек-разработчиком.</p>
             <p class="award">
-              <img src="./assets/illustrations/demofest-trophy.webp" alt="" width="320" height="293">
               <strong>Победитель</strong>
             </p>
           </div>
           <div class="documents">
             <figure>
-              <img src="./assets/diplomas/proektim-winner-preview.webp" width="800" height="547" alt="Именной диплом победителя ИТ-лаборатории «Проектим»">
-              <figcaption><a href="./assets/diplomas/proektim-winner.jpeg" aria-label="Увеличить диплом победителя ИТ-лаборатории">Диплом победителя</a></figcaption>
+              <a href="./assets/diplomas/proektim-winner.jpeg" aria-label="Диплом победителя ИТ-лаборатории, увеличить">
+                <img loading="lazy" src="./assets/diplomas/proektim-winner-preview.webp" width="800" height="547" alt="">
+                Диплом победителя
+              </a>
             </figure>
             <figure>
-              <img src="./assets/diplomas/proektim-graduate-preview.webp" width="800" height="540" alt="Именной сертификат выпускника ИТ-лаборатории «Проектим»">
-              <figcaption><a href="./assets/diplomas/proektim-graduate.jpeg" aria-label="Увеличить сертификат выпускника ИТ-лаборатории">Сертификат выпускника</a></figcaption>
+              <a href="./assets/diplomas/proektim-graduate.jpeg" aria-label="Сертификат выпускника ИТ-лаборатории, увеличить">
+                <img loading="lazy" src="./assets/diplomas/proektim-graduate-preview.webp" width="800" height="540" alt="">
+                Сертификат выпускника
+              </a>
             </figure>
           </div>
         </article>
@@ -124,10 +138,17 @@
           </div>
           <figure>
             <a href="./assets/diplomas/internship.jpeg" aria-label="Открыть справку о стажировке в полном размере">
-              <img src="./assets/diplomas/internship-preview.webp" width="800" height="1126" alt="Справка ООО «КРАСАВЧИК» о прохождении стажировки Иваном Рябченко">
+              <img loading="lazy" src="./assets/diplomas/internship-preview.webp" width="800" height="770" alt="Справка ООО «КРАСАВЧИК» о прохождении стажировки Иваном Рябченко, часть данных скрыта">
               <span>Открыть справку</span>
             </a>
           </figure>
+        </article>
+        <article class="entry challenge">
+          <div>
+            <h3>AI Advent Challenge #8</h3>
+            <p>Прошёл семинедельный челлендж Алексея Гладкова по разработке ИИ-агентов.</p>
+          </div>
+          <a href="https://github.com/vnrbchnk-lang/AI-advent-challenge">Код на GitHub</a>
         </article>
       </section>
 
@@ -149,7 +170,7 @@
             <p>Прогнозировал спрос на билеты на домашние матчи «Авангарда». Финалист технического трека.</p>
           </div>
           <figure>
-            <img src="./assets/diplomas/data-match-preview.webp" width="800" height="560" alt="Диплом финалиста технического трека Data Match">
+            <img loading="lazy" src="./assets/diplomas/data-match-preview.webp" width="800" height="560" alt="Диплом финалиста технического трека Data Match">
             <figcaption><a href="./assets/diplomas/data-match.jpeg" aria-label="Увеличить диплом финалиста Data Match">Диплом финалиста</a></figcaption>
           </figure>
         </article>
@@ -161,7 +182,7 @@
             <p>Стал призёром чемпионата за решение кейса «Управление подписками».</p>
           </div>
           <figure>
-            <img src="./assets/diplomas/big-data-preview.webp" width="621" height="900" alt="Диплом призёра чемпионата по большим данным и ИИ">
+            <img loading="lazy" src="./assets/diplomas/big-data-preview.webp" width="621" height="900" alt="Диплом призёра чемпионата по большим данным и ИИ">
             <figcaption><a href="./assets/diplomas/big-data.jpeg" aria-label="Увеличить диплом призёра ИТ-Марафона">Диплом призёра</a></figcaption>
           </figure>
         </article>
@@ -173,7 +194,7 @@
             <p>Получил диплом победителя в номинации «Лучший прототип интерфейса стартапа».</p>
           </div>
           <figure>
-            <img src="./assets/diplomas/ux-preview.webp" width="627" height="900" alt="Диплом за лучший прототип интерфейса стартапа">
+            <img loading="lazy" src="./assets/diplomas/ux-preview.webp" width="627" height="900" alt="Диплом за лучший прототип интерфейса стартапа">
             <figcaption><a href="./assets/diplomas/ux.jpeg" aria-label="Увеличить диплом победителя UX-хакатона">Диплом победителя</a></figcaption>
           </figure>
         </article>
@@ -185,7 +206,7 @@
             <p>Получил диплом победителя в номинации «Интересное бизнес-решение».</p>
           </div>
           <figure>
-            <img src="./assets/diplomas/it-cluster-preview.webp" width="613" height="900" alt="Диплом победителя в номинации «Интересное бизнес-решение»">
+            <img loading="lazy" src="./assets/diplomas/it-cluster-preview.webp" width="613" height="900" alt="Диплом победителя в номинации «Интересное бизнес-решение»">
             <figcaption><a href="./assets/diplomas/it-cluster.jpeg" aria-label="Увеличить диплом победителя Цифрового хакатона">Диплом победителя</a></figcaption>
           </figure>
         </article>
